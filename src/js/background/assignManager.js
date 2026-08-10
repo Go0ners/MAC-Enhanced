@@ -65,7 +65,7 @@ window.assignManager = {
       });
     },
 
-    async set(pageUrlorUrlKey, data, exemptedTabIds) {
+    async set(pageUrlorUrlKey, data, exemptedTabIds, fromFirefox = false) {
       const siteStoreKey = this.getSiteStoreKey(pageUrlorUrlKey);
       if (exemptedTabIds) {
         exemptedTabIds.forEach((tabId) => {
@@ -75,14 +75,24 @@ window.assignManager = {
       await this.area.set({
         [siteStoreKey]: data
       });
+      if (!fromFirefox) {
+        await siteAssociation.set(siteStoreKey, data.userContextId);
+      }
       return;
     },
 
-    async remove(pageUrlorUrlKey) {
+    async remove(pageUrlorUrlKey, fromFirefox = false) {
       const siteStoreKey = this.getSiteStoreKey(pageUrlorUrlKey);
+      const assignment = await this.getByUrlKey(siteStoreKey);
       // When we remove an assignment we should clear all the exemptions
       this.removeExempted(pageUrlorUrlKey);
       await this.area.remove([siteStoreKey]);
+      if (!fromFirefox) {
+        await siteAssociation.remove(siteStoreKey);
+      }
+      if (assignment) {
+        await assignManager._maybeRemoveSiteIsolation(assignment.userContextId);
+      }
       return;
     },
 
@@ -564,9 +574,6 @@ window.assignManager = {
       await this.storageArea.remove(pageUrl);
 
       actionName = "removed from assigned sites list";
-
-      // remove site isolation if now empty
-      await this._maybeRemoveSiteIsolation(userContextId);
     }
 
     if (tabId) {
