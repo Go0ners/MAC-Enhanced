@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <title>MAC-Enhanced - Import</title>
+  <link rel="stylesheet" href="css/popup.css">
+  <style>
+    body { max-width: 500px; margin: 24px auto; padding: 0 16px; }
+    .import-section { margin-top: 16px; }
+    .import-section label { display: block; margin-bottom: 4px; font-weight: 500; }
+    .import-section select, .import-section input[type="file"] { margin-bottom: 12px; width: 100%; }
+    #import-btn { margin-top: 8px; padding: 8px 24px; cursor: pointer; width: 100%; }
+    #import-status { margin-top: 16px; padding: 8px; border-radius: 4px; font-size: 13px; }
+    #import-status.success { background: #d4edda; color: #155724; }
+    #import-status.error { background: #f8d7da; color: #721c24; }
+    #import-status.pending { background: #fff3cd; color: #856404; }
+  </style>
+</head>
+<body>
+  <h2>Import de configuration</h2>
+  <div class="import-section">
+    <label for="import-file">Fichier à importer (.json ou .csv) :</label>
+    <input type="file" id="import-file" accept=".json,.csv" />
+
+    <label for="import-strategy">Stratégie d'import :</label>
+    <select id="import-strategy">
+      <option value="merge">Fusionner (conserver les assignations existantes)</option>
+      <option value="replace">Remplacer (supprimer les assignations existantes)</option>
+    </select>
+
+    <button id="import-btn" class="button primary">Importer</button>
+  </div>
+  <div id="import-status"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/import.js"></script>
+</body>
+</html>

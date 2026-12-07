@@ -113,6 +113,15 @@
             </span>
         </td>
       </tr>
+      <tr class="menu-item hover-highlight keyboard-nav" id="export-import-link" tabindex="0">
+        <td>
+          <img class="menu-icon" alt="" src="/img/gear-icon.svg" />
+          <span class="menu-text">Export / Import</span>
+            <span class="menu-arrow">
+              <img alt="" src="/img/arrow-icon-right.svg" />
+            </span>
+        </td>
+      </tr>
       <tr class="menu-item hover-highlight keyboard-nav" id="always-open-in" tabindex="0">
         <td>
           <img class="menu-icon" alt="" src="/img/container-openin-16.svg" />
@@ -355,6 +364,37 @@
     <div class="panel-footer">
       <a href="#" class="button expanded secondary footer-button cancel-button" data-i18n-message-id="cancel" id="clear-container-storage-cancel-link"></a>
       <a href="#" class="button expanded confirmation-destructive-ok-btn footer-button alert-text" data-i18n-message-id="ok" id="clear-container-storage-ok-link"></a>
+    </div>
+  </div>
+
+  <div class="hide panel menu-panel export-import-panel" id="export-import-panel">
+    <span class="popup-notification-card"></span>
+    <h3 class="title">Export / Import</h3>
+    <button class="btn-return arrow-left controller keyboard-nav-back" id="close-export-import-panel" tabindex="0"></button>
+    <hr>
+    <div class="export-import-content" style="padding: 8px;">
+      <div class="sub-header">Export</div>
+      <div style="display: flex; gap: 8px; margin: 8px 0;">
+        <button id="export-json-btn" class="button primary" style="flex: 1; padding: 6px; cursor: pointer;">JSON</button>
+        <button id="export-csv-btn" class="button secondary" style="flex: 1; padding: 6px; cursor: pointer;">CSV</button>
+      </div>
+      <hr>
+      <div class="sub-header">Import</div>
+      <div style="margin: 8px 0;">
+        <input type="file" id="import-file" accept=".json,.csv" style="display: none;" />
+        <button id="import-file-trigger" class="button secondary" style="width: 100%; padding: 6px; cursor: pointer; margin-bottom: 8px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+          <span id="import-file-label">Choisir un fichier...</span>
+        </button>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <label for="import-strategy">Stratégie :</label>
+          <select id="import-strategy" style="flex: 1;">
+            <option value="merge">Fusionner</option>
+            <option value="replace">Remplacer</option>
+          </select>
+        </div>
+        <button id="import-btn" class="button primary" style="width: 100%; padding: 6px; cursor: pointer;">Importer</button>
+      </div>
+      <div id="import-status" class="import-status" style="margin-top: 8px; font-size: 12px;"></div>
     </div>
   </div>
 

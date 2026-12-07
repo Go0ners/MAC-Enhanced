@@ -110,6 +110,12 @@ const messageHandler = {
           return assignManager._setOrRemoveAssignment(tab.id, m.url, m.newUserContextId, m.value);
         });
         break;
+      case "exportConfig":
+        response = configExporter.exportConfig(m.format);
+        break;
+      case "importConfig":
+        response = configImporter.importConfig(m.data, m.format, m.strategy);
+        break;
 
       }
       return response;

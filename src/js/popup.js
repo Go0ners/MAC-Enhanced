@@ -31,6 +31,7 @@ const P_CONTAINERS_ACHIEVEMENT = "containersAchievement";
 const P_SURVEY_ACHIEVEMENT = "surveyAchievement";
 const P_CONTAINER_ASSIGNMENTS = "containerAssignments";
 const P_CLEAR_CONTAINER_STORAGE = "clearContainerStorage";
+const P_EXPORT_IMPORT = "exportImport";
 
 function addRemoveSiteIsolation() {
   const identity = Logic.currentIdentity();
@@ -113,6 +114,13 @@ const Logic = {
     if (!onboarded) {
       onboarded = 9;
       this.setOnboardingStage(onboarded);
+    }
+
+    // Check if we should restore a specific panel (e.g. after file picker closed the popup)
+    const pendingPanelData = await browser.storage.local.get("pendingPanel");
+    if (pendingPanelData.pendingPanel && onboarded >= 5) {
+      this.showPanel(pendingPanelData.pendingPanel);
+      return;
     }
 
     switch (onboarded) {
@@ -707,6 +715,10 @@ Logic.registerPanel(P_CONTAINERS_LIST, {
       } catch {
         window.close();
       }
+    });
+
+    Utils.addEnterHandler(document.querySelector("#export-import-link"), () => {
+      Logic.showPanel(P_EXPORT_IMPORT);
     });
 
     Utils.addEnterHandler((document.querySelector("#info-icon")), async() => {
@@ -1720,6 +1732,168 @@ Logic.registerPanel(P_SURVEY_ACHIEVEMENT, {
   prepare() {
     return Promise.resolve(null);
   },
+});
+
+// P_EXPORT_IMPORT: Export/Import configuration panel.
+// ----------------------------------------------------------------------------
+
+Logic.registerPanel(P_EXPORT_IMPORT, {
+  panelSelector: "#export-import-panel",
+
+  initialize() {
+    Utils.addEnterHandler(document.querySelector("#close-export-import-panel"), async () => {
+      // Clear pending panel marker when user navigates away
+      await browser.storage.local.remove("pendingPanel");
+      Logic.showPanel(P_CONTAINERS_LIST);
+    });
+
+    document.querySelector("#export-json-btn").addEventListener("click", async () => {
+      try {
+        const result = await browser.runtime.sendMessage({
+          method: "exportConfig",
+          format: "json"
+        });
+        const blob = new Blob([result.data], { type: result.mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = result.filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        document.getElementById("import-status").textContent = `Erreur export : ${e.message}`;
+      }
+    });
+
+    document.querySelector("#export-csv-btn").addEventListener("click", async () => {
+      try {
+        const result = await browser.runtime.sendMessage({
+          method: "exportConfig",
+          format: "csv"
+        });
+        const blob = new Blob([result.data], { type: result.mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = result.filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        document.getElementById("import-status").textContent = `Erreur export : ${e.message}`;
+      }
+    });
+
+    // Clicking the styled button triggers the hidden file input
+    document.querySelector("#import-file-trigger").addEventListener("click", () => {
+      // Store the current strategy before the popup might close
+      const strategy = document.getElementById("import-strategy").value;
+      browser.storage.local.set({
+        pendingImportStrategy: strategy,
+        pendingPanel: P_EXPORT_IMPORT
+      });
+      document.querySelector("#import-file").click();
+    });
+
+    // When a file is selected, immediately read its content and persist to storage.
+    // The popup may close when the file picker opens, so we store the data
+    // so it survives the popup being destroyed and recreated.
+    document.querySelector("#import-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      try {
+        const rawData = await file.text();
+        const format = file.name.endsWith(".csv") ? "csv" : "json";
+        const strategy = document.getElementById("import-strategy").value;
+
+        await browser.storage.local.set({
+          pendingImportData: rawData,
+          pendingImportFilename: file.name,
+          pendingImportFormat: format,
+          pendingImportStrategy: strategy,
+          pendingPanel: P_EXPORT_IMPORT
+        });
+
+        // Update UI to show the file is ready
+        const statusEl = document.getElementById("import-status");
+        statusEl.textContent = `Fichier chargé : ${file.name}`;
+        statusEl.className = "import-status";
+        document.getElementById("import-file-label").textContent = file.name;
+      } catch (err) {
+        document.getElementById("import-status").textContent = `Erreur lecture fichier : ${err.message}`;
+      }
+    });
+
+    document.querySelector("#import-btn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("import-status");
+
+      // Use data from storage (persisted across popup close/reopen)
+      const stored = await browser.storage.local.get([
+        "pendingImportData", "pendingImportFormat", "pendingImportStrategy"
+      ]);
+
+      if (!stored.pendingImportData) {
+        statusEl.textContent = "Aucun fichier sélectionné.";
+        return;
+      }
+
+      statusEl.textContent = "Import en cours...";
+
+      try {
+        const strategy = document.getElementById("import-strategy").value;
+        const result = await browser.runtime.sendMessage({
+          method: "importConfig",
+          data: stored.pendingImportData,
+          format: stored.pendingImportFormat,
+          strategy
+        });
+
+        // Clear stored import data after successful import
+        await browser.storage.local.remove([
+          "pendingImportData", "pendingImportFilename",
+          "pendingImportFormat", "pendingImportStrategy", "pendingPanel"
+        ]);
+
+        if (result.success) {
+          statusEl.textContent = `Import réussi : ${result.sitesImported} sites, `
+            + `${result.containersCreated} conteneurs créés, `
+            + `${result.containersMatched} existants.`;
+        } else {
+          statusEl.textContent = `Import partiel : ${result.sitesImported} sites importés, `
+            + `${result.errors.length} erreur(s). `
+            + result.errors.join("; ");
+        }
+
+        document.getElementById("import-file-label").textContent = "Choisir un fichier...";
+        await Logic.refreshIdentities();
+      } catch (e) {
+        statusEl.textContent = `Erreur : ${e.message}`;
+      }
+    });
+  },
+
+  async prepare() {
+    const statusEl = document.getElementById("import-status");
+    statusEl.textContent = "";
+
+    // Check for pending import data from a previous popup session
+    const stored = await browser.storage.local.get([
+      "pendingImportData", "pendingImportFilename", "pendingImportStrategy"
+    ]);
+
+    if (stored.pendingImportData) {
+      document.getElementById("import-file-label").textContent = stored.pendingImportFilename || "Fichier chargé";
+      statusEl.textContent = `Fichier chargé : ${stored.pendingImportFilename || "prêt"}`;
+      if (stored.pendingImportStrategy) {
+        document.getElementById("import-strategy").value = stored.pendingImportStrategy;
+      }
+    } else {
+      document.getElementById("import-file-label").textContent = "Choisir un fichier...";
+    }
+
+    // Mark this panel as active so popup reopens here
+    await browser.storage.local.set({ pendingPanel: P_EXPORT_IMPORT });
+  }
 });
 
 Logic.init();
