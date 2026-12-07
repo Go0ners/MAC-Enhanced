@@ -37,14 +37,14 @@
     "url": "git+https://github.com/Go0ners/MAC-Enhanced.git"
   },
   "scripts": {
-    "build": "web-ext build -s src/",
+    "build": "web-ext build -s src/ -a web-ext-artifacts --overwrite-dest --filename \"mac-enhanced-{version}.xpi\" --ignore-files \"_locales/*.md\" \"_locales/LICENSE\"",
     "dev": "npm run remove-locales-github && web-ext run -s src/",
     "lint": "npm-run-all lint:*",
     "lint:addon": "./bin/addons-linter.sh",
     "lint:css": "stylelint src/css/*.css",
     "lint:html": "htmllint *.html",
     "lint:js": "eslint .",
-    "package": "rm -rf src/web-ext-artifacts && npm run build && mv src/web-ext-artifacts/firefox_multi-account_containers-*.zip addon.xpi",
+    "package": "npm run build",
     "restore-locales-github": "cd src/_locales && git restore .github/",
     "remove-locales-github": "rm -rf src/_locales/.github",
     "test": "npm run lint && npm run coverage",

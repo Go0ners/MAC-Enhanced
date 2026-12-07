@@ -21,7 +21,10 @@ Ported the relevant upstream changes from Mozilla Multi-Account Containers up to
 - Site assignments are kept in sync with Firefox's native per-site container associations, when available
 - Removed the leftover Mozilla user survey (panel, image, font, background logic)
 - Popup fixes: proper `color-scheme` for light/dark, icon color inversions, scrollable container list in the URL bar dropdown
+- New: export / import of containers and site assignments (JSON or CSV), with "merge" or "replace" strategies
+- Site assignments again carry `identityMacAddonUUID`, as expected by add-ons using the `getAssignment` external API
 - Test suite fixes and new tests for reopen shortcuts and site associations
+- Build: `npm run build` now produces `web-ext-artifacts/mac-enhanced-<version>.xpi`
 
 ### v0.2.0 — Remove VPN/Proxy and Sync
 
@@ -37,7 +40,7 @@ Full cleanup of all Mozilla VPN, proxy, and sync-related features.
 - Cleaned options page: removed VPN/Proxy permissions and Sync sections
 - Cleaned pageActionPopup: removed VPN/Proxy scripts and flag references
 - Removed all VPN/Proxy CSS rules (variables, `.moz-vpn-*` classes, tooltips, server list, modal warning, permissions overlay)
-- Removed 1500+ VPN/Proxy/Sync translation keys across 46 locales
+- Translations still come from Mozilla's l10n submodule: the VPN/Proxy/Sync strings remain in the locale files but are no longer used anywhere
 
 ### v0.1.0 — Manual URL Assignment
 
