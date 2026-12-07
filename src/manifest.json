@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "MAC-Enhanced",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "incognito": "not_allowed",
   "description": "__MSG_extensionDescription__",
   "icons": {

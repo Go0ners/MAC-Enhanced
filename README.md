@@ -10,6 +10,19 @@ On top of that, the original ships with Mozilla VPN integration, proxy managemen
 
 ## Changelog
 
+### v0.3.0 — Upstream sync (Mozilla 8.4.1)
+
+Ported the relevant upstream changes from Mozilla Multi-Account Containers up to 8.4.1, without bringing back VPN, proxy or sync.
+
+- Security: the confirmation page now only redirects to `http:`/`https:` URLs
+- Confirmation page no longer depends on Firefox's `aboutNetError.css` (removed in recent Firefox builds)
+- New "Reopen in Container 1–10" keyboard shortcuts (no default key, set them in `about:addons` → Manage Extension Shortcuts)
+- Container colors and icons now come from the browser when it exposes them, with the classic palette as fallback
+- Site assignments are kept in sync with Firefox's native per-site container associations, when available
+- Removed the leftover Mozilla user survey (panel, image, font, background logic)
+- Popup fixes: proper `color-scheme` for light/dark, icon color inversions, scrollable container list in the URL bar dropdown
+- Test suite fixes and new tests for reopen shortcuts and site associations
+
 ### v0.2.0 — Remove VPN/Proxy and Sync
 
 Full cleanup of all Mozilla VPN, proxy, and sync-related features.
