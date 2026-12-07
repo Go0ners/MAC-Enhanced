@@ -15,15 +15,15 @@ describe("configExporter", function () {
     });
 
     it("should wrap values with commas in quotes", function () {
-      expect(configExporter.escapeCSV("hello,world")).to.equal('"hello,world"');
+      expect(configExporter.escapeCSV("hello,world")).to.equal("\"hello,world\"");
     });
 
     it("should wrap values with quotes and double them", function () {
-      expect(configExporter.escapeCSV('say "hi"')).to.equal('"say ""hi"""');
+      expect(configExporter.escapeCSV("say \"hi\"")).to.equal("\"say \"\"hi\"\"\"");
     });
 
     it("should wrap values with newlines in quotes", function () {
-      expect(configExporter.escapeCSV("line1\nline2")).to.equal('"line1\nline2"');
+      expect(configExporter.escapeCSV("line1\nline2")).to.equal("\"line1\nline2\"");
     });
 
     it("should convert non-string values to string", function () {
@@ -38,11 +38,11 @@ describe("configExporter", function () {
     });
 
     it("should parse quoted fields", function () {
-      expect(configExporter.parseCSVLine('"hello,world",b,c')).to.deep.equal(["hello,world", "b", "c"]);
+      expect(configExporter.parseCSVLine("\"hello,world\",b,c")).to.deep.equal(["hello,world", "b", "c"]);
     });
 
     it("should handle escaped quotes inside quoted fields", function () {
-      expect(configExporter.parseCSVLine('"say ""hi""",b')).to.deep.equal(['say "hi"', "b"]);
+      expect(configExporter.parseCSVLine("\"say \"\"hi\"\"\",b")).to.deep.equal(["say \"hi\"", "b"]);
     });
 
     it("should handle empty fields", function () {

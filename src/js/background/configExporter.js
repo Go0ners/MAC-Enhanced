@@ -9,8 +9,8 @@ window.configExporter = {
    */
   escapeCSV(value) {
     const str = String(value);
-    if (str.includes(",") || str.includes('"') || str.includes("\n")) {
-      return `"${str.replace(/"/g, '""')}"`;
+    if (str.includes(",") || str.includes("\"") || str.includes("\n")) {
+      return `"${str.replace(/"/g, "\"\"")}"`;
     }
     return str;
   },
@@ -26,16 +26,16 @@ window.configExporter = {
     let inQuotes = false;
     for (let i = 0; i < line.length; i++) {
       if (inQuotes) {
-        if (line[i] === '"' && line[i + 1] === '"') {
-          current += '"';
+        if (line[i] === "\"" && line[i + 1] === "\"") {
+          current += "\"";
           i++;
-        } else if (line[i] === '"') {
+        } else if (line[i] === "\"") {
           inQuotes = false;
         } else {
           current += line[i];
         }
       } else {
-        if (line[i] === '"') {
+        if (line[i] === "\"") {
           inQuotes = true;
         } else if (line[i] === ",") {
           result.push(current.trim());
@@ -54,40 +54,40 @@ window.configExporter = {
    * @returns {Promise<Object>} ExportData
    */
   async collectData() {
-      // Étape 1 : Collecter les conteneurs
-      const identities = await browser.contextualIdentities.query({});
-      const containers = [];
-      for (const identity of identities) {
-        const state = await identityState.storageArea.get(identity.cookieStoreId);
-        const userContextId = backgroundLogic.getUserContextIdFromCookieStoreId(
-          identity.cookieStoreId
-        );
-        containers.push({
-          userContextId: String(userContextId),
-          name: identity.name,
-          color: identity.color,
-          icon: identity.icon,
-          macAddonUUID: state ? state.macAddonUUID : null
-        });
-      }
+    // Étape 1 : Collecter les conteneurs
+    const identities = await browser.contextualIdentities.query({});
+    const containers = [];
+    for (const identity of identities) {
+      const state = await identityState.storageArea.get(identity.cookieStoreId);
+      const userContextId = backgroundLogic.getUserContextIdFromCookieStoreId(
+        identity.cookieStoreId
+      );
+      containers.push({
+        userContextId: String(userContextId),
+        name: identity.name,
+        color: identity.color,
+        icon: identity.icon,
+        macAddonUUID: state ? state.macAddonUUID : null
+      });
+    }
 
-      // Étape 2 : Collecter les assignations de sites
-      const allSites = await assignManager.storageArea.getAssignedSites();
-      const sites = Object.values(allSites).map(site => ({
-        hostname: site.hostname,
-        userContextId: String(site.userContextId),
-        neverAsk: !!site.neverAsk
-      }));
+    // Étape 2 : Collecter les assignations de sites
+    const allSites = await assignManager.storageArea.getAssignedSites();
+    const sites = Object.values(allSites).map(site => ({
+      hostname: site.hostname,
+      userContextId: String(site.userContextId),
+      neverAsk: !!site.neverAsk
+    }));
 
-      // Étape 3 : Assembler l'objet export
-      return {
-        version: "1.0",
-        exportDate: new Date().toISOString(),
-        extensionVersion: browser.runtime.getManifest().version,
-        containers,
-        sites
-      };
-    },
+    // Étape 3 : Assembler l'objet export
+    return {
+      version: "1.0",
+      exportDate: new Date().toISOString(),
+      extensionVersion: browser.runtime.getManifest().version,
+      containers,
+      sites
+    };
+  },
 
   /**
    * Sérialise les données en JSON.
