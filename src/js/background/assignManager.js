@@ -72,6 +72,9 @@ window.assignManager = {
           this.setExempted(pageUrlorUrlKey, tabId);
         });
       }
+      // Exposed to other add-ons through the getAssignment external API.
+      data.identityMacAddonUUID =
+        await identityState.lookupMACaddonUUID(String(data.userContextId));
       await this.area.set({
         [siteStoreKey]: data
       });
