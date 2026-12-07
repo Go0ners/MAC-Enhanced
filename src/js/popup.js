@@ -68,7 +68,7 @@ function extractHostname(input) {
   try {
     const url = new URL(urlString);
     hostname = url.hostname;
-  } catch (e) {
+  } catch {
     return { valid: false, hostname: null };
   }
 
@@ -1427,7 +1427,7 @@ Logic.registerPanel(P_CONTAINER_ASSIGNMENTS, {
       input.value = "";
       const assignments = await Logic.getAssignmentObjectByContainer(userContextId);
       this.showAssignedContainers(assignments);
-    } catch (e) {
+    } catch {
       errorEl.textContent = "Failed to add site assignment";
       errorEl.classList.remove("hide");
     }
