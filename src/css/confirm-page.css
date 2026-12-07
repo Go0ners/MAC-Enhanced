@@ -1,103 +1,177 @@
+/* ════════════════════════════════════════════════════════
+   MAC-Enhanced — "open this site in a container?" page
+   ════════════════════════════════════════════════════════ */
+
 :root {
-  font: message-box;
-  font-size: 15px;
+  color-scheme: light dark;
+
+  --text: #1a1d21;
+  --text-dim: #6b7280;
+  --bg: #f3f4f6;
+  --surface: #fff;
+  --field: #f6f7f9;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-fg: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f2f3f5;
+    --text-dim: #9aa0a8;
+    --bg: #17191c;
+    --surface: #212429;
+    --field: #1a1c20;
+    --border: #31353b;
+    --accent: #5b9bff;
+    --accent-hover: #7aaeff;
+    --accent-fg: #0e1116;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  min-block-size: 100vh;
-  padding: 40px 48px;
   align-items: center;
   justify-content: center;
+  min-block-size: 100vh;
+  padding: 40px 20px;
+  color: var(--text);
+  background: var(--bg);
+  font-family: -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-main {
-  background: url(/img/onboarding-4.png) no-repeat;
-  background-position: 200px 0;
-  background-size: 120px;
-  margin-inline-start: -350px;
-  padding-inline-start: 350px;
+.card {
+  inline-size: 100%;
+  max-inline-size: 640px;
+  padding: 28px 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
 
-.container-name {
-  font-weight: bold;
+.title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-block-end: 18px;
 }
 
-button .container-name,
-#current-container-name {
-  font-weight: bold;
+.title-logo {
+  flex-shrink: 0;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 10px;
 }
 
-@media only screen and (max-width: 900px) {
-  main {
-    background: none;
-  }
-
-  /* for a mid sized window we have enough for this but not our image */
-  .title {
-    background-image: url(/img/info.svg);
-  }
+.title-text {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
 }
 
-#redirect-url,
-#redirect-origin {
-  font-weight: bold;
+form > p {
+  color: var(--text-dim);
+}
 
-  /* max-inline-size is needed to force this text smaller than the layout at a mid-sized window */
-  max-inline-size: 40rem;
-  word-break: break-all;
+.container-name,
+#current-container-name,
+button .container-name {
+  font-weight: 650;
+  color: var(--text);
 }
 
 #redirect-url {
-  background: #efedf0; /* Grey 20 */
-  border-radius: 2px;
-  line-height: 1.5;
-  padding-block-end: 0.5rem;
-  padding-block-start: 0.5rem;
-  padding-inline-end: 0.5rem;
-  padding-inline-start: 0.5rem;
-
-  @media (prefers-color-scheme: dark) {
-    background: #38383d; /* Grey 70 */
-    color: #eee; /* White 20 */
-  }
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 10px 14px;
+  padding: 10px 12px;
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-family: ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Code", monospace;
+  font-size: 13px;
+  word-break: break-all;
 }
 
 #redirect-url img {
-  block-size: 16px;
+  flex-shrink: 0;
+  order: -1;
   inline-size: 16px;
-  margin-inline-end: 6px;
-  offset-block-start: 3px;
-  position: relative;
+  block-size: 16px;
 }
 
-dfn {
-  font-style: normal;
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 18px;
+  font-size: 14px;
+  cursor: pointer;
 }
 
-#deny,
-#confirm {
-  flex-grow: 1;
+.check-label input {
+  inline-size: 16px;
+  block-size: 16px;
+  accent-color: var(--accent);
 }
 
 .button-container {
   display: flex;
-  flex-flow: row wrap;
-  justify-content: end;
-  margin-block-start: 1rem;
-
-  > button {
-    min-block-size: 32px;
-    min-inline-size: 240px;
-    padding: 0 1.5rem;
-    margin-inline: 0.25rem;
-  }
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 22px;
 }
 
-.check-label {
-  align-items: center;
-  display: flex;
+.button {
+  flex: 1 1 220px;
+  min-block-size: 38px;
+  padding: 8px 16px;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.button.primary {
+  flex-basis: 100%;
+  color: var(--accent-fg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.button.primary:hover {
+  color: var(--accent-fg);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+dfn {
+  font-style: normal;
 }

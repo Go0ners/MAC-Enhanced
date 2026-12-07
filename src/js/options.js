@@ -124,3 +124,5 @@ document.querySelectorAll("[data-btn-id]").forEach(btn => {
   });
 });
 resetPermissionsUi();
+
+document.getElementById("about-version").textContent = browser.runtime.getManifest().version;

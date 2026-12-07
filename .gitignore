@@ -5,6 +5,7 @@
 node_modules/
 
 # Build artifacts
+build/
 *.xpi
 README.html
 src/web-ext-artifacts/*

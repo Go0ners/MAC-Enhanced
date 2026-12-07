@@ -1,72 +1,212 @@
-body {
-  --grey10: #e7e7e7;
+/* ════════════════════════════════════════════════════════
+   MAC-Enhanced — settings page (same look as FlagScout)
+   ════════════════════════════════════════════════════════ */
 
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  background: #fff;
-  color: rgb(74, 74, 79);
-  font-size: 13px;
-  overflow: hidden;
-}
+:root {
+  color-scheme: light dark;
 
-h3:first-of-type {
-  margin-block-start: 2.5rem;
-}
-
-label {
-  display: flex;
-  align-items: center;
-  font-size: 14px;
-}
-
-label > span {
-  padding-inline-end: 4px;
-}
-
-.settings-group {
-  margin-block-end: 16px;
-}
-
-form {
-  display: flex;
-  flex-direction: column;
-  padding-block-end: 1rem;
-}
-
-.settings-group p {
-  margin-inline-start: 24px;
-  margin-block: 4px 8px;
-}
-
-input[type="checkbox"] {
-  margin-inline: 0 8px;
-  margin-block: 1px auto;
-  inline-size: 16px;
-  block-size: 16px;
-}
-
-button {
-  margin-inline: 0 auto;
-}
-
-.keyboard-shortcut {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  max-inline-size: 70%;
-  align-items: center;
-}
-
-.bold {
-  font-weight: 600;
+  --text: #1a1d21;
+  --text-dim: #6b7280;
+  --bg: #f3f4f6;
+  --surface: #fff;
+  --field: #f6f7f9;
+  --border: #e5e7eb;
+  --hairline: #eceef1;
+  --accent: #2563eb;
+  --accent-fg: #fff;
+  --radius: 12px;
 }
 
 @media (prefers-color-scheme: dark) {
-  body {
-    background: #23212a;
-    color: #fff;
+  :root {
+    --text: #f2f3f5;
+    --text-dim: #9aa0a8;
+    --bg: #17191c;
+    --surface: #212429;
+    --field: #1a1c20;
+    --border: #31353b;
+    --hairline: #2b2e33;
+    --accent: #5b9bff;
+    --accent-fg: #0e1116;
   }
+}
 
-  p {
-    color: rgb(177, 177, 179);
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  padding: 28px 20px 48px;
+  color: var(--text);
+  background: var(--bg);
+  font-family: -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.wrap {
+  max-inline-size: 680px;
+  margin: 0 auto;
+}
+
+/* ─── Header ──────────────────────────────────────────── */
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-block-end: 18px;
+}
+
+.page-logo {
+  flex-shrink: 0;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 10px;
+}
+
+h1 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.page-ver {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+/* ─── Section cards ───────────────────────────────────── */
+
+.card {
+  margin-block-end: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card h2 {
+  margin-block-end: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.card-intro {
+  margin-block-end: 10px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.card-note {
+  margin-block-start: 8px;
+  color: var(--text-dim);
+  font-size: 12.5px;
+}
+
+/* Checkbox with a title and a description */
+.field-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.field-check input[type="checkbox"] {
+  flex-shrink: 0;
+  inline-size: 16px;
+  block-size: 16px;
+  margin-block-start: 3px;
+  accent-color: var(--accent);
+}
+
+.field-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.field-desc {
+  color: var(--text-dim);
+  font-size: 12.5px;
+}
+
+/* Label on the left, control on the right */
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.field-row .field-label {
+  font-weight: 500;
+}
+
+.shortcut-list .field-row {
+  padding-block: 9px;
+  font-size: 13.5px;
+}
+
+.shortcut-list .field-row + .field-row {
+  border-block-start: 1px solid var(--hairline);
+}
+
+select {
+  min-inline-size: 200px;
+  padding: 7px 10px;
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ─── Buttons ─────────────────────────────────────────── */
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 8px 16px;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

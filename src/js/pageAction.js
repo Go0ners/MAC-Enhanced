@@ -9,7 +9,7 @@ async function init() {
     tr.classList.add("menu-item", "hover-highlight");
     tr.setAttribute("data-cookie-store-id", identity.cookieStoreId);
     const td = document.createElement("td");
-    td.innerHTML = Utils.escaped`
+    Utils.setEscapedHTML(td, Utils.escaped`
         <div class="menu-icon">
           <div class="usercontext-icon"
             data-identity-icon="${identity.icon}"
@@ -17,7 +17,7 @@ async function init() {
           </div>
         </div>
         <span class="menu-text">${identity.name}</span>
-        `;
+        `);
 
     tr.appendChild(td);
     fragment.appendChild(tr);

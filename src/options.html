@@ -3,105 +3,121 @@
 <html>
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>MAC-Enhanced</title>
     <script type="text/javascript" src="./js/i18n.js"></script>
     <link rel="stylesheet" href="css/options.css">
   </head>
 
   <body>
-    <form>
-      <h3 data-i18n-message-id="optionalPermissions"></h3>
-      <div class="settings-group">
-        <label class="permission">
-          <input type="checkbox" data-permission-id="bookmarks" id="bookmarksPermissions">
-          <span class="bold" data-i18n-message-id="enableBookMarkMenus"></span>
-        </label>
-        <p><em data-i18n-message-id="enableBookMarkMenusDescription"></em></p>
-      </div>
-      <h3 data-i18n-message-id="tabBehavior"></h3>
+    <main class="wrap">
 
-      <div class="settings-group">
-        <label>
-          <input type="checkbox" id="replaceTabCheck">
-          <span class="bold" data-i18n-message-id="replaceTab"></span>
-        </label>
-        <p><em data-i18n-message-id="replaceTabDescription"></em></p>
-      </div>
+      <!-- Header: name and version -->
+      <header class="page-head">
+        <img src="/img/ui/logo.svg" alt="" class="page-logo">
+        <div class="page-titles">
+          <h1>MAC-Enhanced</h1>
+          <div class="page-ver">v<span id="about-version">—</span></div>
+        </div>
+      </header>
 
-      <!--
-        TODO
-        - Add data-i18n
-      -->
-      <h3 data-i18n-message-id="theme"></h3>
+      <form>
+        <!-- Optional permissions -->
+        <section class="card">
+          <h2 data-i18n-message-id="optionalPermissions"></h2>
+          <label class="field-check permission">
+            <input type="checkbox" data-permission-id="bookmarks" id="bookmarksPermissions">
+            <span class="field-text">
+              <span class="field-label" data-i18n-message-id="enableBookMarkMenus"></span>
+              <span class="field-desc" data-i18n-message-id="enableBookMarkMenusDescription"></span>
+            </span>
+          </label>
+        </section>
 
-      <p><label class="keyboard-shortcut">
-          <span data-i18n-message-id="chooseTheme"></span>
-          <select id="changeTheme" name="changeTheme">
-            <option value="auto" selected data-i18n-message-id="themeAuto">
-            </option>
-            <option value="light" data-i18n-message-id="themeLight">
-            </option>
-            <option value="dark" data-i18n-message-id="themeDark">
-            </option>
-          </select>
-      </label></p>
+        <!-- Tab behaviour -->
+        <section class="card">
+          <h2 data-i18n-message-id="tabBehavior"></h2>
+          <label class="field-check">
+            <input type="checkbox" id="replaceTabCheck">
+            <span class="field-text">
+              <span class="field-label" data-i18n-message-id="replaceTab"></span>
+              <span class="field-desc" data-i18n-message-id="replaceTabDescription"></span>
+            </span>
+          </label>
+        </section>
 
-      <h3 data-i18n-message-id="keyboardShortCuts"></h3>
-      <p><em data-i18n-message-id="editWhichContainer"></em></p>
+        <!-- Theme -->
+        <section class="card">
+          <h2 data-i18n-message-id="theme"></h2>
+          <label class="field-row">
+            <span class="field-label" data-i18n-message-id="chooseTheme"></span>
+            <select id="changeTheme" name="changeTheme">
+              <option value="auto" selected data-i18n-message-id="themeAuto"></option>
+              <option value="light" data-i18n-message-id="themeLight"></option>
+              <option value="dark" data-i18n-message-id="themeDark"></option>
+            </select>
+          </label>
+        </section>
 
-      <p><label class="keyboard-shortcut">
-        <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="1"></span>
-        <select id="open_container_0">
-        </select>
-      </label></p>
-      <p><label class="keyboard-shortcut">
-        <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="2"></span>
-        <select id="open_container_1">
-        </select>
-      </label></p>
-      <p><label class="keyboard-shortcut">
-        <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="3"></span>
-        <select id="open_container_2">
-        </select>
-      </label></p>
-      <p><label class="keyboard-shortcut">
-        <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="4"></span>
-        <select id="open_container_3">
-        </select>
-      </label></p>
-      <p><label class="keyboard-shortcut">
-        <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="5"></span>
-        <select id="open_container_4">
-        </select>
-      </label></p>
-      <p><label class="keyboard-shortcut">
-        <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="6"></span>
-        <select id="open_container_5">
-        </select>
-      </label></p>
-      <p><label class="keyboard-shortcut">
-        <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="7"></span>
-        <select id="open_container_6">
-        </select>
-      </label></p>
-      <p><label class="keyboard-shortcut">
-        <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="8"></span>
-        <select id="open_container_7">
-        </select>
-      </label></p>
-      <p><label class="keyboard-shortcut">
-        <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="9"></span>
-        <select id="open_container_8">
-        </select>
-      </label></p>
-      <p><label class="keyboard-shortcut">
-        <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="10"></span>
-        <select id="open_container_9">
-        </select>
-      </label></p>
-      <h3 data-i18n-message-id="onboarding"></h3>
-      <button data-btn-id="reset-onboarding" data-i18n-message-id="resetOnboardingPanels"></button>
-      <p><em data-i18n-message-id="onboardingToggle"></em></p>
-    </form>
+        <!-- Keyboard shortcuts -->
+        <section class="card">
+          <h2 data-i18n-message-id="keyboardShortCuts"></h2>
+          <p class="card-intro" data-i18n-message-id="editWhichContainer"></p>
+          <div class="shortcut-list">
+            <label class="field-row keyboard-shortcut">
+              <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="1"></span>
+              <select id="open_container_0"></select>
+            </label>
+            <label class="field-row keyboard-shortcut">
+              <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="2"></span>
+              <select id="open_container_1"></select>
+            </label>
+            <label class="field-row keyboard-shortcut">
+              <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="3"></span>
+              <select id="open_container_2"></select>
+            </label>
+            <label class="field-row keyboard-shortcut">
+              <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="4"></span>
+              <select id="open_container_3"></select>
+            </label>
+            <label class="field-row keyboard-shortcut">
+              <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="5"></span>
+              <select id="open_container_4"></select>
+            </label>
+            <label class="field-row keyboard-shortcut">
+              <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="6"></span>
+              <select id="open_container_5"></select>
+            </label>
+            <label class="field-row keyboard-shortcut">
+              <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="7"></span>
+              <select id="open_container_6"></select>
+            </label>
+            <label class="field-row keyboard-shortcut">
+              <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="8"></span>
+              <select id="open_container_7"></select>
+            </label>
+            <label class="field-row keyboard-shortcut">
+              <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="9"></span>
+              <select id="open_container_8"></select>
+            </label>
+            <label class="field-row keyboard-shortcut">
+              <span data-i18n-message-id="keyboardShortCut" data-i18n-placeholder="10"></span>
+              <select id="open_container_9"></select>
+            </label>
+          </div>
+        </section>
+
+        <!-- Onboarding -->
+        <section class="card">
+          <h2 data-i18n-message-id="onboarding"></h2>
+          <div class="card-actions">
+            <button type="button" class="btn" data-btn-id="reset-onboarding" data-i18n-message-id="resetOnboardingPanels"></button>
+          </div>
+          <p class="card-note" data-i18n-message-id="onboardingToggle"></p>
+        </section>
+      </form>
+    </main>
     <script src="js/options.js"></script>
   </body>
 </html>

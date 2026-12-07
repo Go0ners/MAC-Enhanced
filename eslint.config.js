@@ -102,4 +102,4 @@ module.exports = defineConfig([{
   },
 },
 
-globalIgnores(["lib/testpilot/*.js", "**/coverage"])]);
+globalIgnores(["lib/testpilot/*.js", "**/coverage", "build/**", "web-ext-artifacts/**"])]);

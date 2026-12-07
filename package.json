@@ -2,7 +2,7 @@
   "name": "mace-containers",
   "title": "MAC-Enhanced",
   "description": "MAC-Enhanced helps you keep all the parts of your online life contained in different tabs. Custom labels and color-coded tabs help keep different activities — like online shopping, travel planning, or checking work email — separate.",
-  "version": "0.3.0",
+  "version": "0.4.2",
   "author": "Gooners and Andrea Marchesini, Luke Crouch, Lesley Norton, Kendall Werts, Maxx Crawford, Jonathan Kingston",
   "bugs": {
     "url": "https://github.com/Go0ners/MAC-Enhanced"
@@ -37,10 +37,10 @@
     "url": "git+https://github.com/Go0ners/MAC-Enhanced.git"
   },
   "scripts": {
-    "build": "web-ext build -s src/ -a web-ext-artifacts --overwrite-dest --filename \"mac-enhanced-{version}.xpi\" --ignore-files \"_locales/*.md\" \"_locales/LICENSE\"",
+    "build": "node bin/stage-build.js && web-ext build -s build/src -a web-ext-artifacts --overwrite-dest --filename \"mac-enhanced-{version}.xpi\" --ignore-files \"_locales/*.md\" \"_locales/LICENSE\"",
     "dev": "npm run remove-locales-github && web-ext run -s src/",
     "lint": "npm-run-all lint:*",
-    "lint:addon": "./bin/addons-linter.sh",
+    "lint:addon": "node bin/stage-build.js && addons-linter build/src",
     "lint:css": "stylelint src/css/*.css",
     "lint:html": "htmllint *.html",
     "lint:js": "eslint .",

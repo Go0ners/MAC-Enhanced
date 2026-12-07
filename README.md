@@ -10,6 +10,29 @@ On top of that, the original ships with Mozilla VPN integration, proxy managemen
 
 ## Changelog
 
+### v0.4.2 — Clean AMO validation
+
+The add-on now passes Mozilla's validation with 0 errors and 0 warnings (previously 30 warnings).
+
+- Minimum Firefox version raised to 153 (current ESR): every browser API the add-on uses is now available in the declared range
+- Dynamic markup is built with `DOMParser` (`Utils.setEscapedHTML`) instead of `innerHTML`
+- Norwegian (nb / nn) keyboard-shortcut labels showed a literal `$keyId$`: the build now repairs these broken placeholders from Mozilla's translations (`bin/stage-build.js`)
+- `npm run build` stages the add-on in `build/src` before packaging; `npm run lint:addon` lints exactly what is shipped
+
+### v0.4.0 — New design
+
+The whole interface now shares the look of FlagScout: system font, neutral surfaces, hairline-bordered cards and a blue accent, in light and dark themes.
+
+- Popup: new header with logo and settings button, actions and containers grouped in cards, open-tab counts shown as badges, uniform back / title header on every panel
+- New consistent line-icon set (`img/ui/`), recoloured automatically for the dark theme
+- Container editor: selection rings for colour and icon, compact toggle, options grouped in a card, outlined "Delete" button
+- Site list: monospace hostnames, green "+" button to add a site, inline validation message
+- Export / Import panel rebuilt without inline styles
+- Settings now open in a tab, with a header (logo, version) and one card per section
+- Confirmation page ("Open this site in a container?") redesigned as a centred card
+- URL-bar popup ("Always open this site in…") restyled to match
+- Removed the unused Inter / Metropolis fonts and legacy icons (the package is about 25% smaller)
+
 ### v0.3.0 — Upstream sync (Mozilla 8.4.1)
 
 Ported the relevant upstream changes from Mozilla Multi-Account Containers up to 8.4.1, without bringing back VPN, proxy or sync.

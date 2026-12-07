@@ -69,33 +69,35 @@
 
   <div class="panel menu-panel container-panel hide" id="container-panel">
     <span class="popup-notification-card"></span>
-    <h3 class="title">MAC-Enhanced</h3>
-    <a href="#" class="info-icon" id="info-icon" tabindex="10">
-      <img data-i18n-attribute-message-id="info" data-i18n-attribute="alt" alt="" src="/img/info.svg" / >
-    </a>
-    <hr>
+    <header class="panel-head panel-head-main">
+      <img class="brand-logo" alt="" src="/img/ui/logo.svg" />
+      <h3 class="title">MAC-Enhanced</h3>
+      <a href="#" class="info-icon btn-icon" id="info-icon" tabindex="10">
+        <img data-i18n-attribute-message-id="info" data-i18n-attribute="alt" alt="" src="/img/ui/cog.svg" />
+      </a>
+    </header>
     <table class="menu">
       <tr class="menu-item hover-highlight keyboard-nav" id="open-new-tab-in" tabindex="0">
         <td>
-          <img class="menu-icon" alt="" src="/img/tab-new-16.svg" />
+          <img class="menu-icon" alt="" src="/img/ui/tab-new.svg" />
           <span class="menu-text" data-i18n-message-id="openInNewTabTitle"></span>
             <span class="menu-arrow">
-              <img alt="" src="/img/arrow-icon-right.svg" />
+              <img alt="" src="/img/ui/chevron-right.svg" />
             </span>
         </td>
       </tr>
       <tr class="menu-item hover-highlight keyboard-nav" id="reopen-site-in" tabindex="0">
         <td>
-          <img class="menu-icon" alt="" src="/img/refresh-16.svg" />
+          <img class="menu-icon" alt="" src="/img/ui/reopen.svg" />
           <span data-i18n-message-id="reopenThisSiteIn" class="menu-text"></span>
             <span class="menu-arrow">
-              <img alt="" src="/img/arrow-icon-right.svg" />
+              <img alt="" src="/img/ui/chevron-right.svg" />
             </span>
         </td>
       </tr>
       <tr class="menu-item hover-highlight keyboard-nav" id="sort-containers-link" tabindex="0">
         <td>
-          <img class="menu-icon" alt="" src="/img/sort-16_1.svg" />
+          <img class="menu-icon" alt="" src="/img/ui/sort.svg" />
           <span class="menu-text" data-i18n-message-id="sortTabsByContainer"></span>
             <span class="menu-arrow">
             </span>
@@ -103,24 +105,23 @@
       </tr>
       <tr class="menu-item hover-highlight keyboard-nav" id="export-import-link" tabindex="0">
         <td>
-          <img class="menu-icon" alt="" src="/img/gear-icon.svg" />
+          <img class="menu-icon" alt="" src="/img/ui/transfer.svg" />
           <span class="menu-text">Export / Import</span>
             <span class="menu-arrow">
-              <img alt="" src="/img/arrow-icon-right.svg" />
+              <img alt="" src="/img/ui/chevron-right.svg" />
             </span>
         </td>
       </tr>
       <tr class="menu-item hover-highlight keyboard-nav" id="always-open-in" tabindex="0">
         <td>
-          <img class="menu-icon" alt="" src="/img/container-openin-16.svg" />
+          <img class="menu-icon" alt="" src="/img/ui/pin.svg" />
           <span class="menu-text" data-i18n-message-id="alwaysOpenThisSiteIn"></span>
             <span class="menu-arrow">
-              <img alt="" src="/img/arrow-icon-right.svg" />
+              <img alt="" src="/img/ui/chevron-right.svg" />
             </span>
         </td>
       </tr>
     </table>
-    <hr>
     <div class="sub-header-wrapper flx-row flx-space-between">
       <div class="sub-header" data-i18n-message-id="containers"></div>
     </div>
@@ -151,7 +152,7 @@
             <span class="menu-right-float">
               <span class="container-count">22</span>
               <span class="menu-arrow">
-                <img alt="" src="/img/arrow-icon-right.svg" />
+                <img alt="" src="/img/ui/chevron-right.svg" />
               </span>
             </span>
           </td>
@@ -166,13 +167,15 @@
 
   <div class="hide panel menu-panel container-info-panel" id="container-info-panel" tabindex="-1">
     <span class="popup-notification-card"></span>
-    <h3 class="title" id="container-info-title" data-i18n-attribute-message-id="personal"></h3>
-    <button class="btn-return arrow-left controller keyboard-nav-back" id="close-container-info-panel" tabindex="0"></button>
-    <hr>
+    <header class="panel-head">
+      <button class="btn-return arrow-left controller keyboard-nav-back" id="close-container-info-panel" tabindex="0"></button>
+      <h3 class="title" id="container-info-title" data-i18n-attribute-message-id="personal"></h3>
+      <span class="panel-head-spacer"></span>
+    </header>
     <table class="menu">
       <tr class="menu-item hover-highlight keyboard-nav" id="open-new-tab-in-info" tabindex="0">
         <td>
-          <img class="menu-icon" alt="" src="/img/tab-new-16.svg" />
+          <img class="menu-icon" alt="" src="/img/ui/tab-new.svg" />
           <span class="menu-text" data-i18n-message-id="openNewTabInThisContainer"></span>
             <span class="menu-arrow">
             </span>
@@ -180,7 +183,7 @@
       </tr>
       <tr class="menu-item hover-highlight keyboard-nav" id="hideorshow-container" tabindex="0">
         <td>
-          <img id="container-info-hideorshow-icon" class="menu-icon" alt="" src="img/password-hide.svg" />
+          <img id="container-info-hideorshow-icon" class="menu-icon" alt="" src="/img/ui/eye-off.svg" />
           <span id="container-info-hideorshow-label" class="menu-text" data-i18n-message-id="hideThisContainer"></span>
             <span class="menu-arrow">
             </span>
@@ -188,7 +191,7 @@
       </tr>
       <tr class="menu-item hover-highlight keyboard-nav" id="move-to-new-window" tabindex="0">
         <td>
-          <img class="menu-icon" alt="" src="/img/movetowindow-16.svg" />
+          <img class="menu-icon" alt="" src="/img/ui/window.svg" />
           <span class="menu-text" data-i18n-message-id="moveTabsToANewWindow"></span>
             <span class="menu-arrow">
             </span>
@@ -196,7 +199,7 @@
       </tr>
       <tr class="menu-item hover-highlight keyboard-nav" id="always-open" tabindex="0">
         <td>
-          <img class="menu-icon" alt="" src="/img/container-openin-16.svg" />
+          <img class="menu-icon" alt="" src="/img/ui/pin.svg" />
           <span class="menu-text" id="always-open-in-info-panel" data-i18n-message-id="alwaysOpenSiteInContainer"></span>
             <span class="menu-arrow">
             </span>
@@ -204,14 +207,13 @@
       </tr>
       <tr class="menu-item hover-highlight keyboard-nav" id="clear-container-storage" tabindex="0">
         <td>
-          <img class="menu-icon clear-storage-icon" alt="" src="img/container-delete.svg" />
+          <img class="menu-icon clear-storage-icon" alt="" src="/img/ui/trash.svg" />
           <span class="menu-text" id="clear-container-storage-info" data-i18n-message-id="clearContainerStorage"></span>
             <span class="menu-arrow">
             </span>
         </td>
       </tr>
     </table>
-    <hr>
     <div class="sub-header-wrapper">
       <div class="sub-header" data-i18n-message-id="openTabs"></div>
     </div>
@@ -221,7 +223,7 @@
           <td>
             <div class="favicon"><img class="menu-icon" src="https://www.mozilla.org/favicon.ico" /></div>
             <span class="menu-text truncate-text">www.mozillllllllllllllllllllllllllllllllllllla.org</span>
-            <img class="trash-button" src="/img/close.svg" />
+            <img class="trash-button" src="/img/ui/x.svg" />
           </td>
         </tr>
       </table>
@@ -233,11 +235,11 @@
 
   <div class="panel menu-panel container-picker-panel hide" id="container-picker-panel">
     <span class="popup-notification-card"></span>
-    <h3 class="title" id="picker-title">
-      MAC-Enhanced
-    </h3>
-    <button class="btn-return arrow-left controller keyboard-nav-back" id="close-container-picker-panel" tabindex="0"></button>
-    <hr>
+    <header class="panel-head">
+      <button class="btn-return arrow-left controller keyboard-nav-back" id="close-container-picker-panel" tabindex="0"></button>
+      <h3 class="title" id="picker-title">MAC-Enhanced</h3>
+      <span class="panel-head-spacer"></span>
+    </header>
     <div id="new-container-div"></div>
     <div class="scrollable identities-list">
       <table class="menu" id="picker-identities-list">
@@ -258,9 +260,11 @@
 
   <div class="panel menu-panel edit-container-panel hide" id="edit-container-panel">
     <span class="popup-notification-card"></span>
-    <h3 class="title" id="container-edit-title" data-i18n-message-id="default"></h3>
-    <button class="btn-return arrow-left controller" id="close-container-edit-panel"></button>
-    <hr>
+    <header class="panel-head">
+      <button class="btn-return arrow-left controller" id="close-container-edit-panel"></button>
+      <h3 class="title" id="container-edit-title" data-i18n-message-id="default"></h3>
+      <span class="panel-head-spacer"></span>
+    </header>
     <div class="edit-form">
       <form id="edit-container-panel-form">
         <input type="hidden" name="container-id" id="edit-container-panel-usercontext-input" />
@@ -289,7 +293,6 @@
         <button class="container-options blue-link" id="manage-assigned-sites-list" tabindex="0" data-i18n-message-id="manageSiteList"></button>
       </div>
     </div>
-    <hr>
     <button class="delete-container delete-btn alert-text" id="delete-container-button" data-i18n-message-id="deleteThisContainer"></button>
 
 
@@ -301,12 +304,14 @@
 
   <div class="panel menu-panel edit-container-assignments hide" id="edit-container-assignments">
     <span class="popup-notification-card"></span>
-    <h3 class="title" id="edit-assignments-title" data-i18n-message-id="default"></h3>
-    <button class="btn-return arrow-left controller" id="close-container-assignment-panel"></button>
-    <hr>
+    <header class="panel-head">
+      <button class="btn-return arrow-left controller" id="close-container-assignment-panel"></button>
+      <h3 class="title" id="edit-assignments-title" data-i18n-message-id="default"></h3>
+      <span class="panel-head-spacer"></span>
+    </header>
     <div class="manual-assignment-row">
-      <input type="text" id="manual-assignment-input" placeholder="Enter a website (e.g., github.com)" />
-      <button id="manual-assignment-add-btn" title="Add site"></button>
+      <input type="text" id="manual-assignment-input" placeholder="Enter a website (e.g., github.com)" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <button id="manual-assignment-add-btn" class="btn-icon btn-add" title="Add site"><img alt="" src="/img/ui/plus-ok.svg" /></button>
       <div id="manual-assignment-error" class="manual-assignment-error hide"></div>
     </div>
     <div class="scrollable edit-sites-assigned">
@@ -316,7 +321,7 @@
           <td>
             <div class="favicon"><img class="menu-icon" src="https://www.mozilla.org/favicon.ico" /></div>
             <span class="menu-text truncate-text">www.mozillllllllllllllllllllllllllllla.org</span>
-            <img class="trash-button" src="/img/container-delete.svg" />
+            <img class="trash-button" src="/img/ui/trash.svg" />
           </td>
         </tr>
       </table>
@@ -324,11 +329,11 @@
   </div>
 
   <div class="hide panel delete-container-panel" id="delete-container-panel">
-    <h3 class="title" id="container-delete-title" data-i18n-message-id="default">
-    </h3>
-
-    <button class="btn-return arrow-left controller" id="close-container-delete-panel"></button>
-    <hr>
+    <header class="panel-head">
+      <button class="btn-return arrow-left controller" id="close-container-delete-panel"></button>
+      <h3 class="title" id="container-delete-title" data-i18n-message-id="default"></h3>
+      <span class="panel-head-spacer"></span>
+    </header>
     <div class="panel-content delete-container-confirm">
       <h4 class="delete-container-confirm-title" data-i18n-message-id="removeThisContainer"></h4>
       <p class="delete-warning" data-i18n-message-id="removeThisContainerConfirmation"></p>
@@ -340,11 +345,11 @@
   </div>
 
   <div class="hide panel clear-container-storage-panel" id="clear-container-storage-panel">
-    <h3 class="title" id="container-clear-storage-title" data-i18n-message-id="default">
-    </h3>
-
-    <button class="btn-return arrow-left controller" id="close-clear-container-storage-panel"></button>
-    <hr>
+    <header class="panel-head">
+      <button class="btn-return arrow-left controller" id="close-clear-container-storage-panel"></button>
+      <h3 class="title" id="container-clear-storage-title" data-i18n-message-id="default"></h3>
+      <span class="panel-head-spacer"></span>
+    </header>
     <div class="panel-content clear-container-storage-confirm">
       <h4 class="clear-container-storage-confirm-title" data-i18n-message-id="clearContainerStoragePanelTitle"></h4>
       <p class="clear-container-storage-warning" data-i18n-message-id="clearContainerStorageConfirmation"></p>
@@ -357,32 +362,32 @@
 
   <div class="hide panel menu-panel export-import-panel" id="export-import-panel">
     <span class="popup-notification-card"></span>
-    <h3 class="title">Export / Import</h3>
-    <button class="btn-return arrow-left controller keyboard-nav-back" id="close-export-import-panel" tabindex="0"></button>
-    <hr>
-    <div class="export-import-content" style="padding: 8px;">
+    <header class="panel-head">
+      <button class="btn-return arrow-left controller keyboard-nav-back" id="close-export-import-panel" tabindex="0"></button>
+      <h3 class="title">Export / Import</h3>
+      <span class="panel-head-spacer"></span>
+    </header>
+    <div class="export-import-content">
       <div class="sub-header">Export</div>
-      <div style="display: flex; gap: 8px; margin: 8px 0;">
-        <button id="export-json-btn" class="button primary" style="flex: 1; padding: 6px; cursor: pointer;">JSON</button>
-        <button id="export-csv-btn" class="button secondary" style="flex: 1; padding: 6px; cursor: pointer;">CSV</button>
+      <div class="ei-row">
+        <button id="export-json-btn" class="button secondary ei-btn">JSON</button>
+        <button id="export-csv-btn" class="button secondary ei-btn">CSV</button>
       </div>
-      <hr>
       <div class="sub-header">Import</div>
-      <div style="margin: 8px 0;">
-        <input type="file" id="import-file" accept=".json,.csv" style="display: none;" />
-        <button id="import-file-trigger" class="button secondary" style="width: 100%; padding: 6px; cursor: pointer; margin-bottom: 8px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-          <span id="import-file-label">Choisir un fichier...</span>
-        </button>
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-          <label for="import-strategy">Stratégie :</label>
-          <select id="import-strategy" style="flex: 1;">
-            <option value="merge">Fusionner</option>
-            <option value="replace">Remplacer</option>
-          </select>
-        </div>
-        <button id="import-btn" class="button primary" style="width: 100%; padding: 6px; cursor: pointer;">Importer</button>
-      </div>
-      <div id="import-status" class="import-status" style="margin-top: 8px; font-size: 12px;"></div>
+      <input type="file" id="import-file" accept=".json,.csv" hidden />
+      <button id="import-file-trigger" class="button secondary ei-file">
+        <img alt="" src="/img/ui/transfer.svg" />
+        <span id="import-file-label">Choisir un fichier...</span>
+      </button>
+      <label class="ei-strategy">
+        <span>Stratégie</span>
+        <select id="import-strategy">
+          <option value="merge">Fusionner</option>
+          <option value="replace">Remplacer</option>
+        </select>
+      </label>
+      <button id="import-btn" class="button primary ei-import">Importer</button>
+      <div id="import-status" class="import-status"></div>
     </div>
   </div>
 

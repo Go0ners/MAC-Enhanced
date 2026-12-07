@@ -17,10 +17,11 @@ print Y "Running tests..."
 npm test
 
 print Y "Creating the final package..."
-cd src || die
+node bin/stage-build.js || die
 
 if [[ $# -gt 0 ]]; then
   EXTRA_PARAMS="--filename $1"
 fi
 
-npx web-ext build --overwrite-dest $EXTRA_PARAMS || die
+npx web-ext build -s build/src -a src/web-ext-artifacts --overwrite-dest \
+  --ignore-files "_locales/*.md" "_locales/LICENSE" $EXTRA_PARAMS || die

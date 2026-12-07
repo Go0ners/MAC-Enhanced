@@ -1,4 +1,4 @@
-const DEFAULT_FAVICON = "/img/blank-favicon.svg";
+const DEFAULT_FAVICON = "/img/ui/globe.svg";
 
 // eslint-disable-next-line
 const CONTAINER_ORDER_STORAGE_KEY = "container-order";
@@ -57,6 +57,29 @@ const Utils = {
     }
 
     return result.join("");
+  },
+
+  /**
+   * Replaces the children of `element` with the markup built by
+   * Utils.escaped. DOMParser is used instead of innerHTML (see the add-ons
+   * linter "unsafe assignment to innerHTML" rule); rows are parsed inside a
+   * table so their <td> cells survive.
+   *
+   * @param {Element} element
+   *        The element whose content is replaced.
+   * @param {string} html
+   *        Markup produced by Utils.escaped.
+   */
+  setEscapedHTML(element, html) {
+    const parser = new DOMParser();
+    let source;
+    if (element.tagName === "TR") {
+      const doc = parser.parseFromString(`<table><tbody><tr>${html}</tr></tbody></table>`, "text/html");
+      source = doc.querySelector("tr");
+    } else {
+      source = parser.parseFromString(html, "text/html").body;
+    }
+    element.replaceChildren(...[...source.childNodes].map(node => document.adoptNode(node)));
   },
 
   /**

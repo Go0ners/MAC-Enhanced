@@ -4,21 +4,19 @@
 <title data-i18n-message-id="confirmNavigationTitle"></title>
 <script src="js/i18n.js"></script>
 <link rel="stylesheet" href="css/confirm-page.css" />
-<main>
-  <div class="title">
+<main class="card">
+  <header class="title">
+    <img class="title-logo" src="/img/ui/logo.svg" alt="" />
     <h1 class="title-text" data-i18n-message-id="openThisSiteConfirmation"></h1>
-  </div>
+  </header>
   <form id="redirect-form">
     <p data-message-id="youAskedFireFox" data-message-arg="container-name"></p>
     <div id="redirect-url"></div>
     <p data-i18n-message-id="wouldYouStillLikeToOpenConfirmation"></p>
-    <br>
-    <br>
     <label for="never-ask" class="check-label">
       <input id="never-ask" type="checkbox" />
       <span data-i18n-message-id="rememberMyDecision"></span>
     </label>
-    <br>
     <div class="button-container">
       <button id="deny" class="button" data-message-id="openInContainer" data-message-arg="current-container-name">
       </button>

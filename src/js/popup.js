@@ -2,8 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this file,
  * You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const CONTAINER_HIDE_SRC = "/img/password-hide.svg";
-const CONTAINER_UNHIDE_SRC = "/img/password-hide.svg";
+const CONTAINER_HIDE_SRC = "/img/ui/eye-off.svg";
+const CONTAINER_UNHIDE_SRC = "/img/ui/eye.svg";
 
 const DEFAULT_COLOR = "blue";
 const DEFAULT_ICON = "circle";
@@ -738,7 +738,7 @@ Logic.registerPanel(P_CONTAINERS_LIST, {
       const td = document.createElement("td");
       const openTabs = identity.numberOfOpenTabs || "" ;
 
-      td.innerHTML = Utils.escaped`
+      Utils.setEscapedHTML(td, Utils.escaped`
         <div class="menu-item-name">
           <div class="menu-icon">
 
@@ -752,10 +752,10 @@ Logic.registerPanel(P_CONTAINERS_LIST, {
         <span class="menu-right-float">
           <span class="container-count">${openTabs}</span>
           <span class="menu-arrow">
-            <img alt="Container Info" src="/img/arrow-icon-right.svg" />
+            <img alt="Container Info" src="/img/ui/chevron-right.svg" />
           </span>
 
-        </span>`;
+        </span>`);
 
 
 
@@ -954,12 +954,12 @@ Logic.registerPanel(P_CONTAINER_INFO, {
       fragment.appendChild(tr);
       tr.classList.add("menu-item", "hover-highlight", "keyboard-nav");
       tr.setAttribute("tabindex", "0");
-      tr.innerHTML = Utils.escaped`
+      Utils.setEscapedHTML(tr, Utils.escaped`
         <td>
           <div class="favicon"></div>
           <span title="${tab.url}" class="menu-text truncate-text">${tab.title}</span>
-          <img id="${tab.id}" class="trash-button" src="/img/close.svg" />
-        </td>`;
+          <img id="${tab.id}" class="trash-button" src="/img/ui/x.svg" />
+        </td>`);
       tr.querySelector(".favicon").appendChild(Utils.createFavIconElement(tab.favIconUrl));
       tr.setAttribute("tabindex", "0");
       table.appendChild(fragment);
@@ -1017,14 +1017,14 @@ Logic.registerPanel(OPEN_NEW_CONTAINER_PICKER, {
       tr.setAttribute("tabindex", "0");
       const td = document.createElement("td");
 
-      td.innerHTML = Utils.escaped`
+      Utils.setEscapedHTML(td, Utils.escaped`
         <div class="menu-icon">
           <div class="usercontext-icon"
             data-identity-icon="${identity.icon}"
             data-identity-color="${identity.color}">
           </div>
         </div>
-        <span class="menu-text">${identity.name}</span>`;
+        <span class="menu-text">${identity.name}</span>`);
 
       fragment.appendChild(tr);
 
@@ -1071,18 +1071,18 @@ Logic.registerPanel(MANAGE_CONTAINERS_PICKER, {
       Logic.showPanel(P_CONTAINER_EDIT, identity);
     };
 
-    document.getElementById("new-container-div").innerHTML = Utils.escaped`
+    Utils.setEscapedHTML(document.getElementById("new-container-div"), Utils.escaped`
       <table class="menu">
         <tr class="menu-item hover-highlight keyboard-nav" id="new-container" tabindex="0">
           <td>
-            <div class="menu-icon"><img src="/img/new-16.svg" />
+            <div class="menu-icon"><img src="/img/ui/plus.svg" />
             </div>
             <span class="menu-text">${ browser.i18n.getMessage("newContainer") }</span>
           </td>
         </tr>
       </table>
       <hr>
-    `;
+    `);
 
     Utils.addEnterHandler(document.querySelector("#new-container"), () => {
       Logic.showPanel(P_CONTAINER_EDIT, { name: Logic.generateIdentityName() });
@@ -1098,7 +1098,7 @@ Logic.registerPanel(MANAGE_CONTAINERS_PICKER, {
 
       const td = document.createElement("td");
 
-      td.innerHTML = Utils.escaped`
+      Utils.setEscapedHTML(td, Utils.escaped`
         <div class="menu-icon hover-highlight">
           <div class="usercontext-icon"
             data-identity-icon="${identity.icon}"
@@ -1109,9 +1109,9 @@ Logic.registerPanel(MANAGE_CONTAINERS_PICKER, {
         <span class="move-button">
           <img
             class="pop-button-image"
-            src="/img/container-move.svg"
+            src="/img/ui/grip.svg"
           />
-        </span>`;
+        </span>`);
 
       fragment.appendChild(tr);
 
@@ -1209,12 +1209,12 @@ Logic.registerPanel(REOPEN_IN_CONTAINER_PICKER, {
       tr.setAttribute("tabindex", "0");
       const td = document.createElement("td");
 
-      td.innerHTML = Utils.escaped`
+      Utils.setEscapedHTML(td, Utils.escaped`
         <div class="menu-icon hover-highlight">
           <div class="mac-icon">
           </div>
         </div>
-        <span class="menu-text">Default Container</span>`;
+        <span class="menu-text">Default Container</span>`);
 
       fragment.appendChild(tr);
 
@@ -1240,14 +1240,14 @@ Logic.registerPanel(REOPEN_IN_CONTAINER_PICKER, {
         tr.setAttribute("tabindex", "0");
         const td = document.createElement("td");
 
-        td.innerHTML = Utils.escaped`
+        Utils.setEscapedHTML(td, Utils.escaped`
         <div class="menu-icon hover-highlight">
           <div class="usercontext-icon"
             data-identity-icon="${identity.icon}"
             data-identity-color="${identity.color}">
           </div>
         </div>
-        <span class="menu-text">${identity.name}</span>`;
+        <span class="menu-text">${identity.name}</span>`);
 
         fragment.appendChild(tr);
 
@@ -1293,7 +1293,7 @@ Logic.registerPanel(ALWAYS_OPEN_IN_PICKER, {
       tr.setAttribute("tabindex", "0");
       const td = document.createElement("td");
 
-      td.innerHTML = Utils.escaped`
+      Utils.setEscapedHTML(td, Utils.escaped`
         <div class="menu-icon hover-highlight">
           <div class="usercontext-icon"
             data-identity-icon="${identity.icon}"
@@ -1301,7 +1301,7 @@ Logic.registerPanel(ALWAYS_OPEN_IN_PICKER, {
           </div>
         </div>
         <span class="menu-text">${identity.name}</span>
-        `;
+        `);
 
       fragment.appendChild(tr);
 
@@ -1382,13 +1382,13 @@ Logic.registerPanel(P_CONTAINER_ASSIGNMENTS, {
         const assumedUrl = `https://${site.hostname}/favicon.ico`;
         const resetSiteCookiesInfo = browser.i18n.getMessage("clearSiteCookiesTooltipInfo");
         const deleteSiteInfo = browser.i18n.getMessage("deleteSiteTooltipInfo");
-        trElement.innerHTML = Utils.escaped`
+        Utils.setEscapedHTML(trElement, Utils.escaped`
         <td>
           <div class="favicon"></div>
           <span title="${site.hostname}" class="menu-text truncate-text">${site.hostname}</span>
-          <img title="${resetSiteCookiesInfo}" class="reset-button reset-assignment" src="/img/refresh-16.svg" />
-          <img title="${deleteSiteInfo}" class="trash-button delete-assignment"  src="/img/container-delete.svg" />
-        </td>`;
+          <img title="${resetSiteCookiesInfo}" class="reset-button reset-assignment" src="/img/ui/refresh.svg" />
+          <img title="${deleteSiteInfo}" class="trash-button delete-assignment"  src="/img/ui/trash.svg" />
+        </td>`);
         trElement.getElementsByClassName("favicon")[0].appendChild(Utils.createFavIconElement(assumedUrl));
         const deleteButton = trElement.querySelector(".trash-button");
         Utils.addEnterHandler(deleteButton, async () => {
@@ -1527,8 +1527,7 @@ Logic.registerPanel(P_CONTAINER_EDIT, {
     ContainerStyle.colorNames().forEach((containerColor) => {
       const templateInstance = document.createElement("div");
       templateInstance.classList.add("radio-container");
-      // eslint-disable-next-line no-unsanitized/property
-      templateInstance.innerHTML = colorRadioTemplate(containerColor);
+      Utils.setEscapedHTML(templateInstance, colorRadioTemplate(containerColor));
       colorRadioFieldset.appendChild(templateInstance);
     });
 
@@ -1540,8 +1539,7 @@ Logic.registerPanel(P_CONTAINER_EDIT, {
     ContainerStyle.iconNames().forEach((containerIcon) => {
       const templateInstance = document.createElement("div");
       templateInstance.classList.add("radio-container");
-      // eslint-disable-next-line no-unsanitized/property
-      templateInstance.innerHTML = iconRadioTemplate(containerIcon);
+      Utils.setEscapedHTML(templateInstance, iconRadioTemplate(containerIcon));
       iconRadioFieldset.appendChild(templateInstance);
     });
 
