@@ -26,18 +26,12 @@
   src: url("/fonts/Inter-Medium.woff2") format("woff2");
 }
 
-@font-face {
-  font-family: "Inter-SemiBold";
-  font-style: normal;
-  font-weight: 700;
-  src: url("/fonts/Inter-SemiBold.woff2") format("woff2");
-}
-
 [data-theme="light"],
 :root {
+  color-scheme: light;
+
   --fontInter: "Inter", sans-serif;
   --fontInterMedium: "Inter-Medium", sans-serif;
-  --fontInterSemiBold: "Inter-SemiBold", sans-serif;
   --fontMetropolis: "Metropolis", sans-serif;
   --fontMetropolisLight: "Metropolis-Light", sans-serif;
   --iconArrowLeft: url("/img/arrow-icon-left.svg");
@@ -119,6 +113,8 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
+
   --iconCloseX: url("/img/close-light.svg");
   --iconGear: url("/img/gear-icon-light.svg");
   --iconArrowRight: url("/img/arrow-icon-right-light.svg");
@@ -229,6 +225,7 @@ body {
 }
 
 /* Hack for menu icons to use a light color without affecting container icons */
+[data-theme="light"] img.clear-storage-icon,
 [data-theme="light"] img.delete-assignment,
 [data-theme="dark"] img.reset-assignment,
 [data-theme="dark"] .trash-button,
@@ -242,7 +239,9 @@ body {
 [data-theme="dark"] img.clear-storage-icon,
 [data-theme="dark"] img.delete-assignment,
 [data-theme="dark"] #edit-sites-assigned .menu-icon,
-[data-theme="dark"] #container-info-table .menu-icon {
+[data-theme="dark"] #container-info-table .menu-icon,
+[data-theme="dark"] #always-open .menu-icon,
+[data-theme="dark"] #always-open-in .menu-icon {
   filter: invert(0);
 }
 
@@ -338,107 +337,12 @@ table {
 }
 
 /* Color and icon helpers */
-[data-identity-color="blue"] {
-  --identity-tab-color: #37adff;
-  --identity-icon-color: #37adff;
-}
-
-[data-identity-color="turquoise"] {
-  --identity-tab-color: #00c79a;
-  --identity-icon-color: #00c79a;
-}
-
-[data-identity-color="green"] {
-  --identity-tab-color: #51cd00;
-  --identity-icon-color: #51cd00;
-}
-
-/* We disable no-descending-specificity so we can keep [data-theme="dark"]
- * rules grouped together at the beginning of the file
- */
 /* stylelint-disable no-descending-specificity */
 [data-identity-color="grey"] {
   /* Only used for the edit panel */
   --identity-icon-color: #616161;
 }
 /* stylelint-enable no-descending-specificity */
-
-[data-identity-color="yellow"] {
-  --identity-tab-color: #ffcb00;
-  --identity-icon-color: #ffcb00;
-}
-
-[data-identity-color="orange"] {
-  --identity-tab-color: #ff9f00;
-  --identity-icon-color: #ff9f00;
-}
-
-[data-identity-color="red"] {
-  --identity-tab-color: #ff613d;
-  --identity-icon-color: #ff613d;
-}
-
-[data-identity-color="pink"] {
-  --identity-tab-color: #ff4bda;
-  --identity-icon-color: #ff4bda;
-}
-
-[data-identity-color="purple"] {
-  --identity-tab-color: #af51f5;
-  --identity-icon-color: #af51f5;
-}
-
-[data-identity-icon="fingerprint"] {
-  --identity-icon: url("/img/usercontext.svg#fingerprint");
-}
-
-[data-identity-icon="briefcase"] {
-  --identity-icon: url("/img/usercontext.svg#briefcase");
-}
-
-[data-identity-icon="dollar"] {
-  --identity-icon: url("/img/usercontext.svg#dollar");
-}
-
-[data-identity-icon="cart"] {
-  --identity-icon: url("/img/usercontext.svg#cart");
-}
-
-[data-identity-icon="circle"] {
-  --identity-icon: url("/img/usercontext.svg#circle");
-}
-
-[data-identity-icon="food"] {
-  --identity-icon: url("/img/usercontext.svg#food");
-}
-
-[data-identity-icon="gift"] {
-  --identity-icon: url("/img/usercontext.svg#gift");
-}
-
-[data-identity-icon="vacation"] {
-  --identity-icon: url("/img/usercontext.svg#vacation");
-}
-
-[data-identity-icon="fruit"] {
-  --identity-icon: url("/img/usercontext.svg#fruit");
-}
-
-[data-identity-icon="pet"] {
-  --identity-icon: url("/img/usercontext.svg#pet");
-}
-
-[data-identity-icon="tree"] {
-  --identity-icon: url("/img/usercontext.svg#tree");
-}
-
-[data-identity-icon="chill"] {
-  --identity-icon: url("/img/usercontext.svg#chill");
-}
-
-[data-identity-icon="fence"] {
-  --identity-icon: url("/img/usercontext.svg#fence");
-}
 
 #current-tab [data-identity-icon="default-tab"] {
   background: center center no-repeat url("/img/blank-tab.svg");
@@ -858,20 +762,8 @@ input[type=text] {
   background-color: var(--button-bg-hover-color-primary);
 }
 
-#survey-achievement-done-button {
-  color: var(--button-bg-color-primary);
-  transition: color 0.1s ease;
-  font-size: 14px;
-  padding-inline: 3px;
-  padding-block: 1px;
-  border-radius: 1px;
-  text-align: center;
-  margin-inline: auto;
-}
-
 .onboarding-button:focus,
-.half-onboarding-button:focus,
-#survey-achievement-done-button:focus {
+.half-onboarding-button:focus {
   box-shadow:
     0 0 0 2px var(--button-bg-color-secondary),
     0 0 0 4px var(--button-bg-focus-color-primary);
@@ -1572,6 +1464,15 @@ tr:hover > td > .reset-button {
 .move-button > img {
   block-size: 16px;
 }
+
+/* ----- urlbar button dropdown: make container list scrollable (fixes #2888) ----- */
+
+#container-picker-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 /* stylelint-enable no-descending-specificity */
 
 /* OVERFLOW MENU */
@@ -1597,55 +1498,6 @@ tr:hover > td > .reset-button {
 
 .searchbar input {
   inline-size: 100%;
-}
-
-/* Survey Popup */
-
-.survey-blurb,
-#survey-panel h3.onboarding-title {
-  text-align: center;
-  margin-inline: auto;
-}
-
-#survey-panel h3.onboarding-title {
-  max-inline-size: 100%;
-  font-family: var(--fontInterSemiBold);
-  line-height: 24px;
-  margin-block-end: 12px;
-}
-
-#survey-panel {
-  padding-block: 40px;
-  padding-inline: 0;
-}
-
-.survey-blurb {
-  margin-block-end: 16px;
-  margin-inline: 24px;
-}
-
-#survey-img {
-  block-size: 180px;
-  margin-block-end: 16px;
-}
-
-#survey-button {
-  padding-block: 4px;
-  padding-inline: 16px;
-  margin-block: 0 8px;
-  min-block-size: 32px;
-}
-
-.share-ctas.survey-back {
-  margin-inline: auto;
-}
-
-#survey-achievement-done-button:hover {
-  color: var(--button-bg-hover-color-primary);
-}
-
-#survey-achievement-done-button:active {
-  color: var(--button-bg-active-color-primary);
 }
 
 /* Manual Assignment Row */

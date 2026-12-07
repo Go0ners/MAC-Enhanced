@@ -2,6 +2,16 @@ window.configImporter = {
   VALID_COLORS: ["blue","turquoise","green","yellow","orange","red","pink","purple","toolbar"],
   VALID_ICONS: ["fingerprint","briefcase","dollar","cart","circle","gift","vacation","food","fruit","pet","tree","chill","fence"],
 
+  // Le navigateur peut exposer d'autres couleurs/icônes (ContainerStyle) :
+  // on les accepte en plus de la liste de base.
+  validColors() {
+    return new Set([...this.VALID_COLORS, ...ContainerStyle.colorNames()]);
+  },
+
+  validIcons() {
+    return new Set([...this.VALID_ICONS, ...ContainerStyle.iconNames()]);
+  },
+
   /**
    * Parse et valide les données importées (JSON ou CSV).
    * @param {string} rawData - Contenu brut du fichier
@@ -25,14 +35,16 @@ window.configImporter = {
         throw new Error("Champ 'sites' manquant ou invalide");
       }
 
+      const validColors = this.validColors();
+      const validIcons = this.validIcons();
       for (const c of data.containers) {
         if (!c.name || typeof c.name !== "string" || c.name.length > 50) {
           throw new Error(`Conteneur invalide: nom '${c.name}'`);
         }
-        if (!this.VALID_COLORS.includes(c.color)) {
+        if (!validColors.has(c.color)) {
           throw new Error(`Couleur invalide: '${c.color}'`);
         }
-        if (!this.VALID_ICONS.includes(c.icon)) {
+        if (!validIcons.has(c.icon)) {
           throw new Error(`Icône invalide: '${c.icon}'`);
         }
       }
@@ -209,6 +221,7 @@ window.configImporter = {
     };
 
     // Step 1: Parse and validate
+    await ContainerStyle.load();
     let exportData;
     try {
       exportData = this.parseAndValidate(rawData, format);
@@ -221,7 +234,9 @@ window.configImporter = {
     if (strategy === "replace") {
       const existingSites = await assignManager.storageArea.getAssignedSites();
       for (const key of Object.keys(existingSites)) {
-        await assignManager.storageArea.area.remove([key]);
+        // Passe par storageArea.remove pour retirer aussi l'association
+        // côté Firefox, sinon elle serait réimportée au prochain démarrage.
+        await assignManager.storageArea.remove(key);
       }
     }
 

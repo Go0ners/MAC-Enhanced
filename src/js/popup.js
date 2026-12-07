@@ -28,7 +28,6 @@ const P_CONTAINER_INFO = "containerInfo";
 const P_CONTAINER_EDIT = "containerEdit";
 const P_CONTAINER_DELETE = "containerDelete";
 const P_CONTAINERS_ACHIEVEMENT = "containersAchievement";
-const P_SURVEY_ACHIEVEMENT = "surveyAchievement";
 const P_CONTAINER_ASSIGNMENTS = "containerAssignments";
 const P_CLEAR_CONTAINER_STORAGE = "clearContainerStorage";
 const P_EXPORT_IMPORT = "exportImport";
@@ -70,7 +69,7 @@ function extractHostname(input) {
   try {
     const url = new URL(urlString);
     hostname = url.hostname;
-  } catch (e) {
+  } catch {
     return { valid: false, hostname: null };
   }
 
@@ -94,6 +93,8 @@ const Logic = {
   async init() {
     // Set the theme
     Utils.applyTheme();
+
+    await ContainerStyle.injectStylesheet();
 
     // Remove browserAction "upgraded" badge when opening panel
     this.clearBrowserActionBadge();
@@ -173,11 +174,6 @@ const Logic = {
     for (const achievement of achievements.filter(a => !a.done)) {
       if (achievement.name === "manyContainersOpened") {
         this.showPanel(P_CONTAINERS_ACHIEVEMENT);
-        return;
-      }
-
-      if (achievement.name === "surveyFinal") {
-        this.showPanel(P_SURVEY_ACHIEVEMENT);
         return;
       }
 
@@ -1443,7 +1439,7 @@ Logic.registerPanel(P_CONTAINER_ASSIGNMENTS, {
       input.value = "";
       const assignments = await Logic.getAssignmentObjectByContainer(userContextId);
       this.showAssignedContainers(assignments);
-    } catch (e) {
+    } catch {
       errorEl.textContent = "Failed to add site assignment";
       errorEl.classList.remove("hide");
     }
@@ -1458,7 +1454,7 @@ Logic.registerPanel(P_CONTAINER_EDIT, {
 
   // This method is called when the object is registered.
   async initialize() {
-    this.initializeRadioButtons();
+    this._radioButtonsInitialized = this.initializeRadioButtons();
 
     Utils.addEnterHandler(document.querySelector("#close-container-edit-panel"), () => {
       // Resets listener from siteIsolation checkbox to keep the update queue to 0.
@@ -1520,14 +1516,15 @@ Logic.registerPanel(P_CONTAINER_EDIT, {
     return editedIdentity;
   },
 
-  initializeRadioButtons() {
+  async initializeRadioButtons() {
+    await ContainerStyle.load();
+
     const colorRadioTemplate = (containerColor) => {
       return Utils.escaped`<input type="radio" value="${containerColor}" name="container-color" id="edit-container-panel-choose-color-${containerColor}" />
      <label for="edit-container-panel-choose-color-${containerColor}" class="usercontext-icon choose-color-icon" data-identity-icon="circle" data-identity-color="${containerColor}">`;
     };
-    const colors = ["blue", "turquoise", "green", "yellow", "orange", "red", "pink", "purple"];
     const colorRadioFieldset = document.getElementById("edit-container-panel-choose-color");
-    colors.forEach((containerColor) => {
+    ContainerStyle.colorNames().forEach((containerColor) => {
       const templateInstance = document.createElement("div");
       templateInstance.classList.add("radio-container");
       // eslint-disable-next-line no-unsanitized/property
@@ -1539,15 +1536,21 @@ Logic.registerPanel(P_CONTAINER_EDIT, {
       return Utils.escaped`<input type="radio" value="${containerIcon}" name="container-icon" id="edit-container-panel-choose-icon-${containerIcon}" />
      <label for="edit-container-panel-choose-icon-${containerIcon}" class="usercontext-icon choose-color-icon" data-identity-color="grey" data-identity-icon="${containerIcon}">`;
     };
-    const icons = ["fingerprint", "briefcase", "dollar", "cart", "vacation", "gift", "food", "fruit", "pet", "tree", "chill", "circle", "fence"];
     const iconRadioFieldset = document.getElementById("edit-container-panel-choose-icon");
-    icons.forEach((containerIcon) => {
+    ContainerStyle.iconNames().forEach((containerIcon) => {
       const templateInstance = document.createElement("div");
       templateInstance.classList.add("radio-container");
       // eslint-disable-next-line no-unsanitized/property
       templateInstance.innerHTML = iconRadioTemplate(containerIcon);
       iconRadioFieldset.appendChild(templateInstance);
     });
+
+    // Keep the colors on one row so a larger browser palette doesn't add rows
+    // and push the panel past its max height (which would give the popup a
+    // scrollbar that clips the bottom buttons). Capped to keep swatches legible.
+    const columns = Math.min(ContainerStyle.colorNames().length || 8, 10);
+    colorRadioFieldset.style.setProperty("--icon-fit", columns);
+    iconRadioFieldset.style.setProperty("--icon-fit", columns);
   },
 
   // This method is called when the panel is shown.
@@ -1577,6 +1580,7 @@ Logic.registerPanel(P_CONTAINER_EDIT, {
     const siteIsolation = document.querySelector("#site-isolation");
     siteIsolation.checked = !!identity.isIsolated;
     siteIsolation.addEventListener( "change", addRemoveSiteIsolation, false);
+    await this._radioButtonsInitialized;
     [...document.querySelectorAll("[name='container-color']")].forEach(colorInput => {
       colorInput.checked = colorInput.value === identity.color;
     });
@@ -1701,30 +1705,6 @@ Logic.registerPanel(P_CONTAINERS_ACHIEVEMENT, {
     Utils.addEnterHandler(document.querySelector("#achievement-done-button"), async () => {
       await Logic.setAchievementDone("manyContainersOpened");
       Logic.showPanel(P_CONTAINERS_LIST);
-    });
-  },
-
-  // This method is called when the panel is shown.
-  prepare() {
-    return Promise.resolve(null);
-  },
-});
-
-// P_SURVEY_ACHIEVEMENT: A simple survey view.
-// ----------------------------------------------------------------------------
-
-Logic.registerPanel(P_SURVEY_ACHIEVEMENT, {
-  panelSelector: ".survey-panel",
-
-  // This method is called when the object is registered.
-  initialize() {
-    Utils.addEnterHandler(document.querySelector("#survey-achievement-done-button"), async () => {
-      await Logic.setAchievementDone("surveyFinal");
-      Logic.showPanel(P_CONTAINERS_LIST);
-    });
-    Utils.addEnterHandler(document.querySelector("#survey-button"), async () => {
-      await Logic.setAchievementDone("surveyFinal");
-      window.close();
     });
   },
 
